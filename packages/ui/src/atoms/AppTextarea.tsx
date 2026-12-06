@@ -6,8 +6,7 @@ import { cn } from "../lib/utils";
  * Pure presentation textarea. Supports modern notched outlined floating-label mode when `label` is provided.
  */
 
-export interface AppTextareaProps
-  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface AppTextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   error?: boolean;
   containerClassName?: string;

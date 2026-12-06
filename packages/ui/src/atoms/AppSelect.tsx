@@ -7,8 +7,7 @@ import { cn } from "../lib/utils";
  * Pure presentation select dropdown. Supports modern notched outlined label mode when `label` is provided.
  */
 
-export interface AppSelectProps
-  extends React.SelectHTMLAttributes<HTMLSelectElement> {
+export interface AppSelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
   error?: boolean;
   containerClassName?: string;

@@ -21,13 +21,13 @@
     "test:clean": "node scripts/clean-test-artifacts.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "26.6.11",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "turbo": "^2.11.13",
     "typescript": "7.0.2"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=24"
   }

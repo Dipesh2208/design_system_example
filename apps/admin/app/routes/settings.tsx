@@ -285,7 +285,9 @@ export default function SettingsRoute() {
                       Collapse Sidebar
                     </span>
                   </div>
-                  <AppBadge variant={isSidebarCollapsed ? "success" : "secondary"}>
+                  <AppBadge
+                    variant={isSidebarCollapsed ? "success" : "secondary"}
+                  >
                     {isSidebarCollapsed ? "On" : "Off"}
                   </AppBadge>
                 </button>
@@ -301,7 +303,9 @@ export default function SettingsRoute() {
                       Full-Width Content
                     </span>
                   </div>
-                  <AppBadge variant={isContentFullWidth ? "success" : "secondary"}>
+                  <AppBadge
+                    variant={isContentFullWidth ? "success" : "secondary"}
+                  >
                     {isContentFullWidth ? "On" : "Off"}
                   </AppBadge>
                 </button>
@@ -317,7 +321,9 @@ export default function SettingsRoute() {
                       Full-Height Viewport
                     </span>
                   </div>
-                  <AppBadge variant={isBrowserFullHeight ? "success" : "secondary"}>
+                  <AppBadge
+                    variant={isBrowserFullHeight ? "success" : "secondary"}
+                  >
                     {isBrowserFullHeight ? "On" : "Off"}
                   </AppBadge>
                 </button>

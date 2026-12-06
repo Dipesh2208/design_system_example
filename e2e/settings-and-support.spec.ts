@@ -27,8 +27,6 @@ test.describe("Settings & Support Pages (Multi-Device & 3-Language)", () => {
     await page.goto("/support");
     await expect(page).toHaveURL(/.*support/);
     await expect(page.getByText("+91 98765 43210").first()).toBeVisible();
-    await expect(
-      page.getByText(/We will contact you shortly/i),
-    ).toBeVisible();
+    await expect(page.getByText(/We will contact you shortly/i)).toBeVisible();
   });
 });
