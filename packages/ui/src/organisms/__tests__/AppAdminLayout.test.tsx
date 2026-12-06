@@ -104,4 +104,22 @@ describe("AppAdminLayout (Organism)", () => {
     fireEvent.click(empLink);
     expect(navigatedTo).toBe("/employees");
   });
+
+  it("renders default brandName 'AI Tailor' and Full Browser Mode Back button", () => {
+    useAppStore.setState({ isBrowserFullHeight: true });
+
+    render(
+      <AppAdminLayout isHeaderHidden={true} isSidebarHidden={true}>
+        <div>Full Browser Content</div>
+      </AppAdminLayout>,
+    );
+
+    const backBtn = screen.getByRole("button", {
+      name: /exit full browser mode/i,
+    });
+    expect(backBtn).toBeInTheDocument();
+
+    fireEvent.click(backBtn);
+    expect(useAppStore.getState().isBrowserFullHeight).toBe(false);
+  });
 });

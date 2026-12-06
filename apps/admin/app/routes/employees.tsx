@@ -27,6 +27,8 @@ import {
   Clock,
   Ban,
   Briefcase,
+  LifeBuoy,
+  Settings,
   MapPin,
   Edit3,
   ExternalLink,
@@ -778,7 +780,7 @@ export default function EmployeesPage() {
       isFullWidth={isContentFullWidth}
       isHeaderHidden={isBrowserFullHeight}
       isSidebarHidden={isBrowserFullHeight}
-      brandName="SaaS Matrix"
+      brandName="AI Tailor"
       navItems={[
         {
           id: "dashboard",
@@ -803,6 +805,18 @@ export default function EmployeesPage() {
           label: t("nav.employees", "Employees"),
           href: "/employees",
           icon: <Briefcase className="w-5 h-5" />,
+        },
+        {
+          id: "settings",
+          label: t("nav.settings", "Settings"),
+          href: "/settings",
+          icon: <Settings className="w-5 h-5" />,
+        },
+        {
+          id: "support",
+          label: t("nav.support", "Support"),
+          href: "/support",
+          icon: <LifeBuoy className="w-5 h-5" />,
         },
       ]}
       headerRightContent={

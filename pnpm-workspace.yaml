@@ -19,17 +19,17 @@ minimumReleaseAgeExclude:
   - i18next@27.2.10
   - postcss@8.5.34
 overrides:
+  "@remix-run/dev>minimatch": ^9.0.5
   "@vanilla-extract/integration>esbuild": ^0.25.0
   esbuild@<=0.24.2: ^0.25.0
   estree-util-value-to-estree@<3.3.3: ^3.3.3
   glob@>=9.0.0 <=14.0.1: ^14.0.2
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  minimatch: ^11.0.10
   react-router-dom: 6.30.6
   react-router: 6.30.6
-  tar@<=7.5.20: ^7.5.21
+  tar: ^8.0.2
   toml: ^5.0.1
   turbo-stream@<3.0.0: ^3.2.1
   vite@<=6.4.3: ^6.4.4
 patchedDependencies:
   "@remix-run/react@2.17.5": patches/@remix-run__react@2.17.5.patch
-  minimatch@11.0.9: patches/minimatch@11.0.9.patch

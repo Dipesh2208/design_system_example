@@ -8,8 +8,9 @@ import {
   Briefcase,
   ChevronLeft,
   ChevronRight,
-  Layers,
+  ArrowLeft,
 } from "lucide-react";
+import { AiTailorLogo } from "../atoms/AiTailorLogo";
 import { useAppStore } from "../stores/useAppStore";
 
 export interface NavItem {
@@ -84,7 +85,7 @@ export function AppAdminLayout({
   ],
   currentPath = "/dashboard",
   user,
-  brandName = "SaaS Matrix",
+  brandName = "AI Tailor",
   brandLogo,
   headerRightContent,
   contentScrollable = true,
@@ -101,6 +102,10 @@ export function AppAdminLayout({
   const toggleSidebar = useAppStore((state) => state.toggleSidebar);
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const setBrowserFullHeight = useAppStore(
+    (state) => state.setBrowserFullHeight,
+  );
 
   const handleLinkClick = (href: string, e: React.MouseEvent) => {
     if (onNavigate) {
@@ -154,6 +159,21 @@ export function AppAdminLayout({
     <div
       className={`h-screen w-full flex flex-col overflow-hidden bg-background text-foreground antialiased transition-colors duration-200 ${className}`}
     >
+      {/* Full Browser Mode Back Bar (Non-overlapping) */}
+      {(isHeaderHidden || isSidebarHidden) && (
+        <div className="shrink-0 bg-card border-b border-border px-3 sm:px-6 py-2 flex items-center">
+          <button
+            type="button"
+            onClick={() => setBrowserFullHeight(false)}
+            aria-label="Exit Full Browser Mode"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs font-semibold hover:bg-muted transition-colors min-h-[36px]"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back</span>
+          </button>
+        </div>
+      )}
+
       {/* 1. Top Navigation Header (Fixed h-16) */}
       {!isHeaderHidden && (
         <header className="h-16 shrink-0 bg-card border-b border-border px-3 sm:px-6 flex items-center justify-between transition-colors shadow-xs z-30">
@@ -175,7 +195,7 @@ export function AppAdminLayout({
               <>
                 {brandLogo || (
                   <div className="w-8 h-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-black shadow-xs shrink-0">
-                    <Layers className="w-4 h-4" />
+                    <AiTailorLogo className="w-5 h-5" />
                   </div>
                 )}
                 <span className="truncate">{brandName}</span>
@@ -296,7 +316,7 @@ export function AppAdminLayout({
               <div className="flex items-center justify-between pb-4 border-b border-border">
                 <div className="flex items-center gap-2 font-bold text-foreground">
                   <div className="w-7 h-7 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold">
-                    <Layers className="w-4 h-4" />
+                    <AiTailorLogo className="w-5 h-5" />
                   </div>
                   <span>{brandName}</span>
                 </div>

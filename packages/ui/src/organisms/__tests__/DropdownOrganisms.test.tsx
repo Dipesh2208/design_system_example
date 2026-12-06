@@ -85,14 +85,12 @@ describe("Dropdown Organisms Suite", () => {
       role: "Lead QA",
     };
 
-    it("displays user info and handles actions", () => {
-      const handleSettings = vi.fn();
+    it("displays user info, omits Settings, and handles Sign Out", () => {
       const handleLogout = vi.fn();
 
       render(
         <UserAvatarDropdownOrganism
           user={mockUser}
-          onSettingsClick={handleSettings}
           onLogoutClick={handleLogout}
         />,
       );
@@ -107,12 +105,10 @@ describe("Dropdown Organisms Suite", () => {
         0,
       );
 
-      const settingsBtn = screen.getByRole("menuitem", { name: /settings/i });
-      fireEvent.click(settingsBtn);
-      expect(handleSettings).toHaveBeenCalledTimes(1);
+      expect(
+        screen.queryByRole("menuitem", { name: /settings/i }),
+      ).not.toBeInTheDocument();
 
-      // Reopen and test logout
-      fireEvent.click(trigger);
       const logoutBtn = screen.getByRole("menuitem", { name: /sign out/i });
       fireEvent.click(logoutBtn);
       expect(handleLogout).toHaveBeenCalledTimes(1);

@@ -1,10 +1,10 @@
 {
+  "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "@repo/typescript-config/react-library.json",
   "compilerOptions": {
-    "outDir": "dist",
-    "strictNullChecks": true,
-    "types": ["vitest/globals", "@testing-library/jest-dom/vitest"]
+    "noEmit": true,
+    "types": ["vitest/globals"]
   },
-  "include": ["src", "test-setup.ts"],
+  "include": ["src", "test-setup.ts", "vitest.config.ts"],
   "exclude": ["node_modules", "dist"]
 }

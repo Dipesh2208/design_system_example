@@ -1,59 +1,124 @@
-# Design System Monorepo
+# Enterprise Design System & Application Monorepo
 
-Turborepo monorepo featuring:
+An enterprise-grade monorepo powered by **Turborepo**, **pnpm workspaces**, **Remix v2**, **Vite v8**, **React 19**, and **Tailwind CSS v4**.
 
-- `apps/admin`: Enterprise Admin Portal built with Remix v2, Vite v8, React 19, Tailwind CSS v4, Web Workers, and strict security hardening. See [apps/admin/README.md](apps/admin/README.md) for full architectural, performance, and security documentation.
-- `apps/web`: Remix Framework with Tailwind CSS v4 and the 13-breakpoint Container Query Test Suite.
-- `apps/docs`: Vite + React documentation application.
-- `packages/ui`: Shared pure stateless Atomic Design System atoms, molecules, and organisms.
-- `packages/eslint-config`: Shared ESLint configurations.
-- `packages/typescript-config`: Shared TypeScript configurations.
+The repository integrates a pure **Atomic Design System** (`@repo/ui`), an **Enterprise Admin Portal** (`apps/admin`), an interactive **13-Breakpoint Container Query Sandbox** (`apps/web`), and an automated **Playwright Multi-Device E2E Test Suite** (`e2e`).
+
+---
+
+## 🧭 Monorepo Architecture & Knowledge Base
+
+This repository features an exhaustive documentation ecosystem detailing all architectural principles, security policies, responsiveness scales, and engineering practices:
+
+```mermaid
+flowchart TD
+    Root["Root README.md (Master Index)"]
+    Root --> Arch["docs/ARCHITECTURE.md<br/>Monorepo & System Topology"]
+    Root --> Atomic["docs/ATOMIC_DESIGN.md<br/>Atomic Principle Rulebook"]
+    Root --> Sec["docs/SECURITY.md<br/>OWASP ASVS, Headers, VPN, Turnstile"]
+    Root --> Resp["docs/RESPONSIVENESS.md<br/>13-Breakpoint Container Queries"]
+    Root --> Perf["docs/PERFORMANCE.md<br/>Virtualization, Web Workers, SSR"]
+    Root --> I18n["docs/INTERNATIONALIZATION.md<br/>Tri-Lingual Engine (en, hi, gu)"]
+    Root --> Theme["docs/THEMING.md<br/>6-Theme Multi-Engine Architecture"]
+    Root --> Test["docs/TESTING.md<br/>Vitest & Playwright E2E Strategy"]
+    Root --> Contrib["docs/CONTRIBUTING.md<br/>3-Tier Git Workflow & PR Promotion"]
+    Root --> Deploy["docs/DEPLOYMENT.md<br/>Release Pipelines & Environment Matrix"]
+```
+
+### 📚 Central Documentation Matrix
+
+| Documentation Guide                                             | Scope & Key Topics Covered                                                                                                                                             |
+| :-------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[System Architecture](docs/ARCHITECTURE.md)**                 | Turborepo topology, pnpm workspaces, hybrid streaming SSR, three-tier state architecture (Server, Zustand, Local).                                                     |
+| **[Atomic Design Rulebook](docs/ATOMIC_DESIGN.md)**             | Brad Frost methodology, strict layer boundaries (Atoms, Molecules, Organisms, Templates, Pages), forbidden imports, WCAG 2.1 AA accessibility.                         |
+| **[Security & Compliance](docs/SECURITY.md)**                   | OWASP ASVS 4.0 validation, strict CSP/COOP/HSTS HTTP headers, signed session cookies, WebRTC VPN/Proxy leak detection, Cloudflare Turnstile.                           |
+| **[Container Query Responsiveness](docs/RESPONSIVENESS.md)**    | 13-breakpoint scale (`@3xs` to `@7xl`), why container queries replace media queries, `AppAdaptiveDataView`, non-responsive stress defense.                             |
+| **[Performance Engineering](docs/PERFORMANCE.md)**              | `@tanstack/react-virtual` DOM virtualization (50k+ rows at 60 FPS), React 19 Streaming SSR (`defer()`), Web Worker offloading (`api.worker.ts`), PWA offline fallback. |
+| **[Internationalization (i18n)](docs/INTERNATIONALIZATION.md)** | Tri-lingual localization (`en`, `hi`, `gu`), server cookie synchronization (`/api/set-language`), Devanagari & Gujarati script layout defense.                         |
+| **[Multi-Theme Engine](docs/THEMING.md)**                       | 6 production themes (`dark`, `light`, `rose-red`, `azure-blue`, `magenta-violet`, `cyan-orange`), Tailwind CSS v4 variables, zero-flash hydration.                     |
+| **[Testing & Quality Assurance](docs/TESTING.md)**              | Vitest unit testing, Playwright multi-device matrix (Desktop, Tablet, Mobile iPhone, 320px Stress), strict type enforcement.                                           |
+| **[Contributing & Git Workflow](docs/CONTRIBUTING.md)**         | 3-tier git environment (`dev` -> `beta` -> `production`), branch protection policies, pre-push hooks, safe branch deletion.                                            |
+| **[Deployment & Release Engineering](docs/DEPLOYMENT.md)**      | Production build pipeline, runtime environment variable matrices (`SESSION_SECRET`), health check endpoints, Blue/Green release model.                                 |
+
+---
+
+## 📦 Monorepo Workspaces
+
+```
+design_system_example/
+├── apps/
+│   ├── admin/                    # [apps/admin/README.md] Enterprise Admin Portal (Remix v2, Vite, PWA, Web Workers)
+│   ├── docs/                     # [apps/docs/README.md] Documentation & Primitives Site (Vite + React 19)
+│   └── web/                      # [apps/web/README.md] 13-Breakpoint Container Query Sandbox & i18n Lab
+├── packages/
+│   ├── ui/                       # [packages/ui/README.md] Shared Pure Atomic Design System (@repo/ui)
+│   │   ├── docs/ATOMS.md         # Pure Primitives (AppButton, AppBadge, AppInput, AppDropdown, AppSpinner)
+│   │   ├── docs/MOLECULES.md     # Compound Units (ButtonGroup, Turnstile, OtpInput, PasswordStrength)
+│   │   ├── docs/ORGANISMS.md     # Complex Modules (AppAdminLayout, AppAdaptiveDataView, AppVirtualTable, Modals)
+│   │   └── docs/STORES_AND_LIB.md# Zustand store (useAppStore), OWASP rules, VPN detector, utilities
+│   ├── eslint-config/            # [packages/eslint-config/README.md] Unified ESLint flat configurations
+│   └── typescript-config/        # [packages/typescript-config/README.md] Strict base & library tsconfigs
+├── e2e/                          # [e2e/README.md] Playwright multi-device end-to-end test suites
+└── scripts/                      # [scripts/README.md] Governance, port cleaner, and type integrity scripts
+```
 
 ---
 
 ## 🛠️ Monorepo Quick Start
 
+### Prerequisites
+
+- **Node.js**: `>= 24.0.0`
+- **pnpm**: `12.23.0` (managed via Corepack or direct install)
+
+### Installation & Development
+
 ```bash
-# Install dependencies
+# Install all dependencies and auto-configure git pre-push hooks
 pnpm install
 
-# Run all apps in development mode
+# Run all applications simultaneously in development mode
 pnpm run dev
 
-# Run type-checks across all workspaces
+# Run strict TypeScript type checks across all workspaces
 pnpm run check-types
 
-# Run linting across all workspaces
+# Verify zero unvetted any or unknown types
+pnpm run check-strict-types
+
+# Run ESLint validation across all workspaces
 pnpm run lint
 
-# Build all packages and applications
-pnpm run build
+# Run all unit test suites
+pnpm run test
 
-# Run end-to-end tests
+# Run Playwright multi-device E2E test suites
 pnpm run test:e2e
+
+# Build all packages and applications for production
+pnpm run build
 ```
 
 ---
 
-## 🔒 Security & Performance Highlights (Admin Portal)
+## 🔒 Security & Performance Highlights
 
-- **Strict Security Headers**: Injects Content-Security-Policy (CSP), COOP (`same-origin`), HSTS, `X-Frame-Options: DENY`, and `X-Content-Type-Options: nosniff`.
-- **Session Hardening**: Cryptographically signed `httpOnly`, `sameSite: "lax"`, and mandatory production secret validations.
-- **High Performance**: Streaming SSR (`defer()`), DOM virtualization (`@tanstack/react-virtual`), code-splitting, and Web Worker offloading for computationally intensive tasks.
+- **OWASP ASVS 4.0 Authentication**: Real-time password entropy scoring, character diversity rules, and common password blacklist checking.
+- **Enterprise HTTP Headers**: Content-Security-Policy (CSP), COOP (`same-origin`), HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`.
+- **Session Cookie Hardening**: Cryptographically signed `httpOnly`, `sameSite: "lax"`, HTTPS-enforced cookies with strict startup secret validation.
+- **Hybrid VPN & Proxy Detection**: Analyzes WebRTC local ICE candidate leaks and OS timezone discrepancies (`vpn-detector.ts`).
+- **DOM Virtualization**: High-volume data tables and card stacks rendered with `@tanstack/react-virtual` for steady 60 FPS scrolling.
+- **Main-Thread Offloading**: CPU-intensive dataset operations and health checks executed inside background Web Workers (`api.worker.ts`).
 
 ---
 
 ## 🌿 Git Branching & Environment Workflow
 
-This project follows an environment-based 3-tier branch architecture:
+The repository follows an enterprise 3-tier environment model:
 
-- **`dev`** (`Local Testing & Development`): Where developers test locally and feature branches merge.
-- **`beta`** (`Blue Environment`): Staging & pre-production validation.
-- **`production`** (`Green Environment`): Live production release.
-
-Direct pushes to `dev`, `beta`, and `production` branches are **strictly forbidden** and automatically blocked by git pre-push hooks.
-
-### Promotion Pipeline:
+- **`dev`** (`Local Testing & Integration`): Developer feature branches integrate here via approved PRs.
+- **`beta`** (`Blue Environment`): Pre-production staging environment for smoke tests and E2E regression runs.
+- **`production`** (`Green Environment`): Live production release environment.
 
 ```mermaid
 flowchart LR
@@ -62,38 +127,12 @@ flowchart LR
     beta -->|PR / MR| production["production (Green Environment)"]
 ```
 
-### Standard Developer Workflow:
-
-1. Ensure your local `dev` branch is up to date:
-   ```bash
-   git checkout dev
-   git pull origin dev
-   ```
-2. Create and checkout a new feature or task branch:
-   ```bash
-   git checkout -b feature/<feature-name>
-   # or
-   git checkout -b fix/<fix-name>
-   ```
-3. Make changes, test locally, and commit:
-   ```bash
-   git commit -m "feat: your change summary"
-   ```
-4. Push your feature branch to remote:
-   ```bash
-   git push -u origin feature/<feature-name>
-   ```
-5. Open a **Pull Request (PR)** or **Merge Request (MR)** targeting the `dev` branch.
-6. After approval and local/CI validation on `dev`, merge to **`beta` (Blue)** for staging, and finally to **`production` (Green)**.
-
-### 🛡️ Server-Side & Multi-Tool Protection
-
-All interfaces (Terminal, VS Code, GitHub Desktop, GitKraken, and GitHub.com) are governed by multi-tier protection:
-
-- **Local Pre-Push Hook**: Automatically blocks direct code pushes and branch deletion attempts across all local GUI and CLI tools.
-- **VS Code Configuration (`.vscode/settings.json`)**: Prevents forced pushes and enforces synchronization confirmations.
-- **GitHub Server-Side Rules**: Configured in GitHub Repository Settings (`Settings -> Branches -> Branch protection rules`) for `dev`, `beta`, and `production`:
-  - `Require a pull request before merging` (no direct pushes)
-  - `Allow deletions` unchecked (blocks deletion on GitHub web and API)
-  - `Allow force pushes` unchecked
-  - `Do not allow bypassing the above settings` enabled
+> [!CAUTION]
+> Direct pushes to `dev`, `beta`, or `production` are **strictly forbidden** and automatically blocked by local git pre-push hooks and GitHub branch protection rules.
+> Always branch off `dev`:
+>
+> ```bash
+> git checkout dev
+> git pull origin dev
+> git checkout -b feature/<feature-name>
+> ```
