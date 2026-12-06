@@ -22,7 +22,7 @@ test.describe("Enterprise Responsive Breakpoint Suite", () => {
 
       // Check brand link is displayed
       await expect(
-        page.locator("a", { hasText: "SaaS Matrix" }).first(),
+        page.locator("a", { hasText: "AI Tailor" }).first(),
       ).toBeVisible();
     } else {
       // Mobile hamburger trigger should be available

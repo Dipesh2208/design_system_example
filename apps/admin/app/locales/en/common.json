@@ -38,7 +38,8 @@
     "customers": "Customers",
     "leads": "Leads",
     "settings": "Settings",
-    "employees": "Employees"
+    "employees": "Employees",
+    "support": "Support"
   },
   "customers": {
     "title": "Customer Directory",
@@ -312,5 +313,39 @@
     "laptopDevice": "Laptop / PC Browser",
     "mobileDevice": "Mobile Browser",
     "tabletDevice": "Tablet Browser"
+  },
+  "support": {
+    "title": "Contact Us for Support",
+    "subtitle": "Get instant assistance from our enterprise support team via WhatsApp, email, or a direct support ticket.",
+    "badge": "24/7 Enterprise Support",
+    "whatsapp": {
+      "title": "WhatsApp Support (Demo)",
+      "demoBadge": "Demo Number",
+      "description": "Chat directly with our support engineers on WhatsApp for quick troubleshooting and account assistance.",
+      "numberLabel": "Demo WhatsApp Number",
+      "numberValue": "+91 98765 43210",
+      "hours": "We will contact you shortly.",
+      "cta": "Chat on WhatsApp",
+      "prefillMessage": "Hello Support Team, I need assistance with the Enterprise Admin Portal."
+    },
+    "channels": {
+      "emailTitle": "Email Support",
+      "emailValue": "support@enterprise-demo.local",
+      "emailDesc": "Average response time: under 2 business hours.",
+      "phoneTitle": "Phone & SLA",
+      "phoneValue": "+91 98765 43210 (Demo)",
+      "phoneDesc": "Priority SLA for enterprise and corporate accounts."
+    },
+    "form": {
+      "title": "Send a Support Request",
+      "subtitle": "Fill out the form below and our team will get back to you shortly.",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "e.g., Billing inquiry or access issue",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Describe your issue or question in detail...",
+      "submit": "Submit Support Request",
+      "submitting": "Submitting...",
+      "successMessage": "Your support request has been received! Our team will reach out shortly."
+    }
   }
 }

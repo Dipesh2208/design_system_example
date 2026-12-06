@@ -16,6 +16,8 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import {
   UserCheck,
   Briefcase,
+  LifeBuoy,
+  Settings,
   Users,
   LayoutDashboard,
   Search,
@@ -794,6 +796,18 @@ export default function LeadsPage() {
           label: t("nav.employees", "Employees"),
           href: "/employees",
           icon: <Briefcase className="w-5 h-5" />,
+        },
+        {
+          id: "settings",
+          label: t("nav.settings", "Settings"),
+          href: "/settings",
+          icon: <Settings className="w-5 h-5" />,
+        },
+        {
+          id: "support",
+          label: t("nav.support", "Support"),
+          href: "/support",
+          icon: <LifeBuoy className="w-5 h-5" />,
         },
       ]}
       currentPath="/leads"

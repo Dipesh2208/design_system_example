@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { User, Settings, LogOut, ChevronDown, Shield } from "lucide-react";
+import { LogOut, ChevronDown, Shield } from "lucide-react";
 import { AppDropdownMenu, AppDropdownItem } from "../atoms/AppDropdown";
 
 export interface UserAvatarDropdownUser {
@@ -18,7 +18,6 @@ export interface UserAvatarDropdownOrganismProps {
 
 export function UserAvatarDropdownOrganism({
   user,
-  onSettingsClick,
   onLogoutClick,
   className = "",
 }: UserAvatarDropdownOrganismProps) {
@@ -118,20 +117,6 @@ export function UserAvatarDropdownOrganism({
 
         {/* Menu Actions */}
         <div className="p-1 space-y-0.5">
-          {/* Settings Item */}
-          <AppDropdownItem
-            onClick={() => {
-              setIsOpen(false);
-              onSettingsClick?.();
-            }}
-            className="text-foreground hover:bg-muted font-medium"
-          >
-            <div className="flex items-center gap-2.5">
-              <Settings className="w-4 h-4 text-muted-foreground" />
-              <span>Settings</span>
-            </div>
-          </AppDropdownItem>
-
           {/* Sign Out Item */}
           <AppDropdownItem
             onClick={() => {
